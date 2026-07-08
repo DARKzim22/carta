@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário, Paola!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255,190,220,0.5), transparent 40%),
+        linear-gradient(135deg, #ffe6f0, #e7f0ff, #fff8e8);
+      background-size: cover;
+      position: relative;
+    }
+
+    .background-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-bg {
+      position: absolute;
+      top: -20px;
+      color: #7a0f1f;
+      opacity: 0.75;
+      text-shadow: 0 0 8px rgba(122, 15, 31, 0.25);
+      animation: heartBgFall linear forwards;
+    }
+
+    @keyframes heartBgFall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 12px rgba(255,255,255,0.95);
+      animation: sparkle 2.5s ease-in-out infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        transform: scale(0.6);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.4);
+        opacity: 1;
+      }
+    }
+
+    .scene {
+      width: min(100%, 900px);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .envelope {
+      width: min(90vw, 380px);
+      height: calc(min(90vw, 380px) * 0.66);
+      background: linear-gradient(180deg, #fff, #fff5f8);
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        filter: drop-shadow(0 0 0px rgba(255, 120, 160, 0.15));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 120, 160, 0.4));
+      }
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(180deg, #ff9db1, #ffd1dd);
+      clip-path: polygon(0 0, 100% 0, 50% 85%);
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 3;
+    }
+
+    .front {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 49%, #ffb3c4 50%, #ffb3c4 51%, transparent 52%),
+        linear-gradient(225deg, transparent 49%, #ffb3c4 50%, #ffb3c4 51%, transparent 52%),
+        linear-gradient(180deg, #fff, #fff6f8);
+      z-index: 2;
+    }
+
+    .seal {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7f8 0%, #ff9db1 28%, #ff6f8a 100%);
+      box-shadow: 0 6px 18px rgba(255, 110, 145, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      z-index: 4;
+    }
+
+    .letter {
+      position: absolute;
+      top: 18px;
+      left: 17px;
+      width: calc(100% - 34px);
+      height: calc(100% - 34px);
+      background: linear-gradient(180deg, #fffefc, #fff2f4);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .letter h1 {
+      font-size: 20px;
+      color: #d94a6a;
+      margin-bottom: 4px;
+    }
+
+    .letter p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg) translateY(-20%);
+    }
+
+    .envelope.open .letter {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      z-index: 5;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+    }
+
+    .open-text {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #8a3b55;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 9;
+      animation: heartFall linear forwards;
+      text-shadow: 0 0 8px rgba(255,255,255,0.8);
+    }
+
+    @keyframes heartFall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .scene {
+        padding: 16px;
+      }
+
+      .envelope {
+        width: 92vw;
+        height: 60vw;
+        max-width: 340px;
+        max-height: 225px;
+      }
+
+      .letter h1 {
+        font-size: 18px;
+      }
+
+      .letter p {
+        font-size: 13px;
+      }
+
+      .seal {
+        width: 52px;
+        height: 52px;
+        font-size: 11px;
+      }
+
+      .open-text {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-hearts" id="backgroundHearts"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="scene">
+    <div>
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="letter">
+          <h1>Feliz Aniversário, Paola!</h1>
+          <p>Feliz aniversário minha princesa!!</p>
+          <p>
+            Você é uma pessoa incrível, cheia de luz e que merece um mundo de coisas maravilhosas.
+            Que Deus te abençoe e te ilumine imensamente.
+          </p>
+          <p>
+            Obrigada por todos os nossos momentos juntos. Que essa nova fase seja cheia de sonhos realizados,
+            muita felicidade e amor. Você merece isso e muito mais.
+          </p>
+          <p>
+            Você é uma garota maravilhosa, obrigada pelos momentos inesquecíveis! Estar com você esse tempo é muito bom.
+            Muito obrigada por ser quem é, eu amo você, viu? Você é muito importante para mim!
+          </p>
+          <p>
+            Eu queria muito que você soubesse o quanto é especial para mim.
+            Queria te dizer que, independentemente de qualquer coisa, você foi uma das melhores pessoas que eu tive a oportunidade de conhecer.
+          </p>
+          <p>
+            A vida me ensinou a valorizar as pessoas, a amar cada uma delas e, principalmente, a cuidar.
+            Você é, sem dúvidas, uma parte de mim. Saiba que eu te amo.
+          </p>
+          <p>
+            E sempre serei grato por você existir. Te amar é a coisa mais certa que já fiz na minha vida.
+            E eu tenho o privilégio de viver isso.
+          </p>
+          <p>
+            Você tem um lugar muito especial na minha vida.
+            Sempre vou fazer de tudo pra te ver feliz.
+            Se você precisar de mim mil vezes, eu estarei todas as mil com você, pois eu me importo muito com você.
+          </p>
+          <p>
+            Quando nós nos conhecemos, eu nunca teria imaginado que você seria tão importante para mim, mas você é,
+            e eu nunca quero te perder. Você significa tudo para mim.
+          </p>
+          <p>EU TE AMO MUITO ♥️♥️🥹</p>
+        </div>
+        <div class="seal">ABRIR</div>
+      </div>
+      <div class="open-text">Clique na carta para abrir</div>
+    </div>
+  </div>
+
+  <script>
+    const sparkles = document.getElementById("sparkles");
+    const backgroundHearts = document.getElementById("backgroundHearts");
+    const envelope = document.getElementById("envelope");
+
+    function createSparkles() {
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        s.style.animationDuration = 2 + Math.random() * 2 + "s";
+        s.style.background = ["#ffffff", "#ffd1dd", "#ffe08a", "#cfe8ff"][Math.floor(Math.random() * 4)];
+        sparkles.appendChild(s);
+      }
+    }
+
+    function createBackgroundHearts() {
+      const hearts = ["❤", "♥", "❥"];
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement("div");
+        h.className = "heart-bg";
+        h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (14 + Math.random() * 18) + "px";
+        h.style.animationDuration = (5 + Math.random() * 5) + "s";
+        h.style.animationDelay = Math.random() * 3 + "s";
+        h.style.transform = `rotate(${Math.random() * 360}deg)`;
+        backgroundHearts.appendChild(h);
+
+        setTimeout(() => h.remove(), 12000);
+      }
+    }
+
+    function createConfetti() {
+      const colors = ["#ff6f91", "#ff9671", "#ffc75f", "#f9f871", "#c4f1be", "#a0c4ff"];
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+        c.style.animationDelay = Math.random() * 0.4 + "s";
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 6000);
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "❤";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.color = ["#ff6f91", "#ff9db1", "#ff4d6d", "#ffb3c4"][Math.floor(Math.random() * 4)];
+        h.style.fontSize = (16 + Math.random() * 18) + "px";
+        h.style.animationDuration = (3 + Math.random() * 3) + "s";
+        h.style.animationDelay = Math.random() * 0.5 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }
+    }
+
+    function openLetter() {
+      envelope.classList.add("open");
+      createConfetti();
+      createHearts();
+    }
+
+    createSparkles();
+    createBackgroundHearts();
+    setInterval(createBackgroundHearts, 2500);
+  </script>
+</body>
+</html>
